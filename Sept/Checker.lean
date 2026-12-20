@@ -1,0 +1,100 @@
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Tactic.Ring
+
+set_option linter.unusedSectionVars false
+namespace Sept.Check
+abbrev M := ℕ × ℕ × ℕ × ℕ
+abbrev P := List M
+def idx (m : M) := m.1 + 32*(m.2.1 + 32*(m.2.2.1 + 32*m.2.2.2))
+def small (m : M) : Bool := m.1 < 32 && m.2.1 < 32 && m.2.2.1 < 32
+def mask : P → ℕ
+  | [] => 0
+  | m::p => 2^(idx m) ^^^ mask p
+
+def plus (m n : M) : M :=
+  (m.1+n.1,m.2.1+n.2.1,m.2.2.1+n.2.2.1,m.2.2.2+n.2.2.2)
+def shifted (m : M) (p : P) := p.map (plus m)
+def convolution : P → P → P
+  | [],_ => []
+  | m::p,q => shifted m q ++ convolution p q
+
+def total : List (P × P) → P
+  | [] => []
+  | (p,q)::t => convolution p q ++ total t
+
+variable {E : Type} [Field E] [CharP E 2]
+def mono (r s l u : E) (m : M) := r^m.1 * s^m.2.1 * l^m.2.2.1 * u^m.2.2.2
+def ev (r s l u : E) : P → E
+  | [] => 0
+  | m::p => mono r s l u m + ev r s l u p
+
+variable (r s l u : E)
+theorem ev_append (p q : P) : ev r s l u (p++q) = ev r s l u p + ev r s l u q := by
+  induction p with
+  | nil => simp [ev]
+  | cons m p ih => simp [ev, ih, add_assoc]
+
+theorem ev_shift (m : M) (p : P) :
+    ev r s l u (shifted m p) = mono r s l u m * ev r s l u p := by
+  unfold shifted
+  induction p with
+  | nil => simp [ev]
+  | cons n p ih =>
+    rw [List.map_cons, ev, ih, ev, mul_add]
+    simp only [mono,plus,pow_add]
+    ring
+
+theorem ev_mul (p q : P) :
+    ev r s l u (convolution p q) = ev r s l u p * ev r s l u q := by
+  induction p with
+  | nil => simp [ev,convolution]
+  | cons m p ih => rw [convolution,ev_append,ev_shift,ih,ev,add_mul]
+
+def decode (n : ℕ) : M := (n%32,n/32%32,n/1024%32,n/32768)
+theorem dec (m : M) (h : small m) : decode (idx m) = m := by
+  rcases m with ⟨a,b,c,d⟩
+  simp [small,decode,idx] at *
+  omega
+
+theorem xorbit (m n i : ℕ) (x : E) :
+    (if (m ^^^ n).testBit i then x else 0) =
+      (if m.testBit i then x else 0) + (if n.testBit i then x else 0) := by
+  rw [Nat.testBit_xor]
+  cases m.testBit i <;> cases n.testBit i <;> simp <;> grind
+
+theorem ev_mask (p : P) (h : p.all small) (t : Finset ℕ) (ht : ∀ m ∈ p, idx m ∈ t) :
+    ev r s l u p = ∑ i ∈ t, if (mask p).testBit i then mono r s l u (decode i) else 0 := by
+  induction p with
+  | nil => simp [ev,mask]
+  | cons m p ih =>
+    rw [List.all_cons, Bool.and_eq_true] at h
+    obtain ⟨h1,h2⟩ := h
+    rw [ev,mask]
+    simp_rw [xorbit]
+    rw [Finset.sum_add_distrib,ih h2 (fun n hn ↦ ht n (List.mem_cons_of_mem _ hn))]
+    congr 1
+    simp [Nat.testBit_two_pow,Finset.sum_ite_eq,ht m (by simp),dec m h1]
+
+theorem ev_zero (p : P) (h : p.all small) (hm : mask p = 0) : ev r s l u p = 0 := by
+  rw [ev_mask r s l u p h (p.map idx).toFinset (by intro m h; exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨m,h,rfl⟩)), hm]
+  simp
+
+theorem check (p : P) (t : List (P × P))
+    (h : ∀ q ∈ t, ev r s l u q.2 = 0)
+    (test : (p ++ total t).all small && (mask (p ++ total t) == 0)) :
+    ev r s l u p = 0 := by
+  have H : ev r s l u (total t) = 0 := by
+    clear test
+    induction t with
+    | nil => rfl
+    | cons hd t ih =>
+      rcases hd with ⟨s₁,s₂⟩
+      rw [total,ev_append,ev_mul,h (s₁,s₂) (by simp),mul_zero,zero_add]
+      exact ih (fun q hq ↦ h q (by simp [hq]))
+  simp only [Bool.and_eq_true,beq_iff_eq] at test
+  simpa only [ev_append,H,add_zero] using ev_zero r s l u _ test.1 test.2
+
+#print axioms check
+end Sept.Check

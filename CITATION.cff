@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these results or their formalization, please cite this repository."
+title: "Seven cosines on a line"
+type: software
+authors:
+  - family-names: Tariolle
+    given-names: Florent
+repository-code: "https://github.com/Tariolle/seven-cosines"
+license: Apache-2.0
