@@ -1,5 +1,7 @@
 # Seven cosines on a line
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25456712.svg)](https://doi.org/10.5281/zenodo.25456712)
+
 Let $C = \{\cos(2\pi r) \mid r \in \mathbb{Q}\}$. How many points of $C \times C$ can lie on a line $y=a+bx$ with $a,b\in\mathbb R$ and $ab\ne 0$?
 
 **At most seven.** Exactly **16 lines** attain this bound. Write $\varphi=(1+\sqrt{5})/2$. A line attains seven if and only if the absolute values of its two axis intercepts form one of these pairs, in either order.

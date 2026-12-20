@@ -1,7 +1,10 @@
 cff-version: 1.2.0
-message: "If you use these results or their formalization, please cite this repository."
+message: "If you use these results or their formalization, please cite the archived software release."
 title: "Seven cosines on a line"
 type: software
+doi: "10.5281/zenodo.25456712"
+version: "git-552ad4e"
+date-released: 2026-12-20
 authors:
   - family-names: Tariolle
     given-names: Florent
