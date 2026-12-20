@@ -1,7 +1,11 @@
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 namespace Sept.Check

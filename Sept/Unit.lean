@@ -1,6 +1,11 @@
-import Sept.Prepare
-import Sept.Groups
-import Sept.MixedBound
+module
+
+public import Sept.Prepare
+public import Sept.Groups
+public import Sept.MixedBound
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Finset

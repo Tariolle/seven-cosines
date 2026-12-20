@@ -1,4 +1,8 @@
-import Sept.Main
+module
+
+public import Sept.Main
+
+@[expose] public section
 
 namespace Sept
 noncomputable section

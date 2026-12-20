@@ -1,4 +1,8 @@
-import Sept.Sharp
+module
+
+public import Sept.Sharp
+
+@[expose] public section
 
 namespace Sept
 noncomputable section

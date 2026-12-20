@@ -1,4 +1,8 @@
-import Sept.HT
+module
+
+public import Sept.HT
+
+@[expose] public section
 
 namespace Sept.Binary
 noncomputable section

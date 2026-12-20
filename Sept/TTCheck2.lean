@@ -1,4 +1,9 @@
-import Sept.Checker
+module
+
+public import Sept.Checker
+
+@[expose] public section
+
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 8192
 namespace Sept

@@ -1,0 +1,165 @@
+version: "v0.4"
+project:
+  name: "Seven Cosines on a Line: a Sharp Bound and the Sixteen Extremal Lines"
+  description: >-
+    Let C be the set of cosines cos(2πr) of rational multiples of 2π. For real
+    a and b with ab ≠ 0, at most seven points of C × C lie on the line
+    y = a + bx. Exactly seven lie on it if and only if the absolute values of
+    the two axis intercepts, doubled, form the set {1, φ} or {1, 1/φ}, where
+    φ is the golden ratio; exactly sixteen lines attain the bound. The same
+    lines govern pairs of roots of unity: for ab ≠ 0, at most 26 ordered
+    pairs (z, w) of complex roots of unity satisfy w + 1/w = 2a + b(z + 1/z),
+    with equality exactly on the sixteen lines and at most 24 off them. The
+    proof reduces the coordinates modulo a prime above 2 in a cyclotomic
+    field, applies a Frobenius difference operator twice to force any seven
+    points to contain both intercepts, and checks 27 polynomial certificates
+    over the field with two elements in the Lean kernel.
+  authors: ["Florent Tariolle"]
+  responsible_maintainers: ["Florent Tariolle"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R18", "11D61", "11L03", "68V20"]
+sources:
+  - title: "Seven cosines on a line: the sharp bound seven and the sixteen extremal lines"
+    authors: ["Florent Tariolle"]
+    type: "original-proof"
+    location: "https://github.com/Tariolle/seven-cosines/tree/4318133b1da450da055b3fa40364ef3db21d1ccb"
+    relationship: "other"
+    note: >-
+      First presentation of the result, in the source repository (README and
+      docs/proof.md), archived at https://doi.org/10.5281/zenodo.25456712.
+      Florent Tariolle posed the question. A targeted literature search in
+      December 2026 found no earlier statement of the question, of the bound
+      seven or of the bound 26; novelty has not been established by a
+      systematic search. No third-party endorsement or peer review is asserted.
+  - title: "Trigonometric diophantine equations (On vanishing sums of roots of unity)"
+    authors: ["J. H. Conway", "A. J. Jones"]
+    type: "paper"
+    location: "http://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3033.pdf"
+    relationship: "background"
+    note: "Acta Arithmetica 30 (1976), 229–240. Classical framework for rational trigonometric relations; not used in the proof."
+  - title: "Cyclotomic points on curves"
+    authors: ["F. Beukers", "C. J. Smyth"]
+    type: "paper"
+    location: "https://dspace.library.uu.nl/handle/1874/1618"
+    relationship: "background"
+    note: >-
+      Number Theory for the Millennium I (2002). Their general bound 22V(f)
+      on the number of points with root-of-unity coordinates on a plane curve
+      gives at most 44 pairs for the curves w + 1/w = 2a + b(z + 1/z); the
+      present work proves the sharp bound 26 for this family. Not used in the
+      proof.
+  - title: "On the multiplicity of the eigenvalues of discrete tori"
+    authors: ["Bing Xie", "Yigeng Zhao", "Yongqiang Zhao"]
+    type: "paper"
+    location: "https://arxiv.org/abs/2411.18874"
+    relationship: "background"
+    note: >-
+      Proves the optimal bound 24 for nonzero adjacency eigenvalue
+      multiplicities of square discrete tori. The source repository's
+      docs/spectrum.md derives the weighted analogue 26 from roots_of_unity on
+      paper; that deduction is not formalized and is not part of the compared
+      statements.
+  - title: "On structured cosine sums and applications"
+    authors: ["Qin Xue"]
+    type: "paper"
+    location: "https://arxiv.org/abs/2607.20907"
+    relationship: "background"
+    note: >-
+      Theorem A bounds by three the representations of a nonzero real c as
+      cos α + cos β with rational angles, which concerns the lines of slope −1.
+      The present result treats every slope. Not used in the proof.
+related_formalizations:
+  - id: "https://github.com/Tariolle/seven-cosines/tree/4318133b1da450da055b3fa40364ef3db21d1ccb"
+    relationship: "adapts"
+    note: >-
+      Source development, on Lean 4.34.1 with non-module source files. This
+      branch ports it to Lean v4.36.0 and Mathlib v4.36.0, converts every file
+      to the module system and adds Challenge.lean and Solution.lean. The
+      proofs are unchanged apart from renaming one induction alternative for
+      the new Mathlib.
+status:
+  scope: >-
+    Unconditional statements for all real a and b with ab ≠ 0, with
+    cardinalities in ℕ∞ (Set.encard), so the bounds also exclude infinite sets.
+    The condition ab ≠ 0 is necessary: y = x and y = 0 contain infinitely many
+    points of C × C.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        Collaborating agents found the proof, implemented the Lean
+        formalization on Lean 4.34.1 and wrote the exposition. Python scripts
+        in scripts/ generate the polynomial certificates over the field with
+        two elements; Lean checks each certificate with decide +kernel.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Cloud and local computers"
+      prompting_notes: >-
+        Florent Tariolle posed the question and directed the project.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Ported the formalization to Lean v4.36.0 and Mathlib v4.36.0,
+        converted the sources to the module system, wrote Challenge.lean,
+        Solution.lean and the Palomar metadata, searched the literature for
+        prior statements, and ran the build, axiom check and Comparator
+        preflight. The mathematical argument was not changed.
+      cost:
+        wall_time: "One working session; not tracked precisely"
+        spend_usd: "not tracked"
+        hardware: "Local computer with WSL2 Ubuntu"
+      prompting_notes: >-
+        Florent Tariolle requested a Palomar package prepared like his two
+        earlier submissions.
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    SevenCosines.affine_cosines and SevenCosines.roots_of_unity state the
+    source theorems Sept.affine_cosines and Sept.roots_of_unity word for word.
+    SevenCosines.extremal_lines and SevenCosines.other_pairs restate
+    Sept.extremal_lines and Sept.other_pairs with the project definitions
+    solutions, pairs and Special unfolded into Mathlib terms; Solution.lean
+    proves each from its source theorem. The only intentional sorries are in
+    Challenge.lean. The spectral corollary on weighted tori is not formalized.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    The package was rebuilt on Lean v4.36.0 with Mathlib v4.36.0; the axiom
+    report of every compared declaration lists only propext, Classical.choice
+    and Quot.sound. The certificate generators reproduce the nine generated
+    Lean files exactly. The Palomar template's Comparator preflight, with the
+    nanoda and con-ron kernels, passed locally. This is not human peer review.
+alignment:
+  namespace: "SevenCosines"
+  statements:
+    - source: "Sharp bound seven and equality criterion"
+      lean: "SevenCosines.affine_cosines"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "S is the set of first coordinates x with x ∈ C and a + bx ∈ C, in bijection with the points of C × C on the line."
+    - source: "Exactly sixteen extremal lines"
+      lean: "SevenCosines.extremal_lines"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Counts the pairs (a, b) with ab ≠ 0 whose line contains exactly seven points."
+    - source: "At most 26 pairs of roots of unity, with equality on the sixteen lines"
+      lean: "SevenCosines.roots_of_unity"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Ordered pairs (z, w) of complex roots of unity with w + 1/w = 2a + b(z + 1/z)."
+    - source: "At most 24 pairs off the sixteen lines"
+      lean: "SevenCosines.other_pairs"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Same set as in roots_of_unity, for (a, b) outside the equality criterion."
+acknowledgements: "The Lean and Mathlib communities."

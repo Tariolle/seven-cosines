@@ -1,0 +1,14 @@
+Seven Cosines on a Line
+Copyright 2026 Florent Tariolle
+
+This repository is licensed under the Apache License, Version 2.0 (see
+LICENSE). It was developed with AI agents; see README.md and the automation
+section of formalization.yaml.
+
+The Lean sources, documentation and scripts are original to this project and
+contain no third-party code.
+
+Lake dependencies
+  Mathlib and the other packages pinned in lake-manifest.json are fetched
+  at build time. They are not part of this repository and remain under
+  their own licences.

@@ -1,4 +1,9 @@
-import Sept.Gold
+module
+
+public import Sept.Gold
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 

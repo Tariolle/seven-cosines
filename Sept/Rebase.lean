@@ -1,5 +1,10 @@
-import Sept.Unit
-import Sept.Lift
+module
+
+public import Sept.Unit
+public import Sept.Lift
+
+@[expose] public section
+
 namespace Sept.Binary
 noncomputable section
 set_option linter.unusedSectionVars false

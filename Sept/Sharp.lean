@@ -1,4 +1,9 @@
-import Sept.Pairs
+module
+
+public import Sept.Pairs
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Finset

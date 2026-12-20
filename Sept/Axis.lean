@@ -1,5 +1,10 @@
-import Sept.Scale
-import Sept.Descent
+module
+
+public import Sept.Scale
+public import Sept.Descent
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 set_option linter.unusedSectionVars false

@@ -1,4 +1,9 @@
-import Sept.Axis
+module
+
+public import Sept.Axis
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 set_option linter.unusedSectionVars false

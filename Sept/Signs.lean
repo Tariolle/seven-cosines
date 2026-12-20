@@ -1,10 +1,14 @@
-import Mathlib.NumberTheory.Cyclotomic.Gal
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Data.Fintype.Pigeonhole
+module
+
+public import Mathlib.NumberTheory.Cyclotomic.Gal
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Data.Fintype.Pigeonhole
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 namespace Sept

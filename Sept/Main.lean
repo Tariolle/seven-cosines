@@ -1,6 +1,10 @@
-import Sept.Assemble
-import Sept.Exact
-import Sept.Count
+module
+
+public import Sept.Assemble
+public import Sept.Exact
+public import Sept.Count
+
+@[expose] public section
 
 /-!
 Seven rational-angle cosines on an affine line.

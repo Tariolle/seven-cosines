@@ -1,5 +1,10 @@
-import Sept.Combine
-import Sept.HH
+module
+
+public import Sept.Combine
+public import Sept.HH
+
+@[expose] public section
+
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 8192
 namespace Sept.Binary

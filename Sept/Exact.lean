@@ -1,4 +1,9 @@
-import Sept.Special
+module
+
+public import Sept.Special
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 theorem special_pairs_exact {a b : ℝ} (hab : a*b ≠ 0) (h : Special a b) :

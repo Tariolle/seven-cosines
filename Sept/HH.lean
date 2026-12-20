@@ -1,6 +1,11 @@
-import Mathlib.Algebra.CharP.Basic
-import Sept.Bounds
-import Mathlib.Tactic.ClearExcept
+module
+
+public import Mathlib.Algebra.CharP.Basic
+public import Sept.Bounds
+public import Mathlib.Tactic.ClearExcept
+
+@[expose] public section
+
 set_option maxRecDepth 8192
 namespace Sept.Binary
 noncomputable section

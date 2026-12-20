@@ -1,5 +1,9 @@
-import Sept.Descent
-import Mathlib.Algebra.Polynomial.Derivative
+module
+
+public import Sept.Descent
+public import Mathlib.Algebra.Polynomial.Derivative
+
+@[expose] public section
 
 namespace Sept
 noncomputable section

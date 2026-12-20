@@ -1,6 +1,11 @@
-import Sept.TT
-import Sept.TTCheck1
-import Mathlib.Tactic.ClearExcept
+module
+
+public import Sept.TT
+public import Sept.TTCheck1
+public import Mathlib.Tactic.ClearExcept
+
+@[expose] public section
+
 namespace Sept.TT
 open Check
 set_option linter.unusedSimpArgs false

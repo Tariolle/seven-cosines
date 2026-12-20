@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SevenCosines.affine_cosines",
+    "SevenCosines.extremal_lines",
+    "SevenCosines.roots_of_unity",
+    "SevenCosines.other_pairs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,4 +1,9 @@
-import Sept.BaseAxis
+module
+
+public import Sept.BaseAxis
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Finset

@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Data.Fintype.Pigeonhole
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Data.Fintype.Pigeonhole
+
+@[expose] public section
 
 open Polynomial Finset
 namespace Sept

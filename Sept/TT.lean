@@ -1,4 +1,9 @@
-import Sept.Checker
+module
+
+public import Sept.Checker
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 namespace TT

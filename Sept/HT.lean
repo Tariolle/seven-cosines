@@ -1,5 +1,10 @@
-import Sept.HH
-import Sept.Mixed
+module
+
+public import Sept.HH
+public import Sept.Mixed
+
+@[expose] public section
+
 namespace Sept.Binary
 noncomputable section
 open Finset Polynomial

@@ -1,7 +1,12 @@
-import Sept.Solve0
-import Sept.Solve1
-import Sept.Solve2
-import Sept.Solve3
+module
+
+public import Sept.Solve0
+public import Sept.Solve1
+public import Sept.Solve2
+public import Sept.Solve3
+
+@[expose] public section
+
 namespace Sept.TT
 variable {E : Type} [Field E] [CharP E 2]
 

@@ -1,4 +1,9 @@
-import Sept.HTCheck
+module
+
+public import Sept.HTCheck
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Check

@@ -58,9 +58,14 @@ def case(lab, eq, dims, _bound):
 
 def produce(k, items):
     with open(f"Sept/Solve{k}.lean", "w", encoding="utf8") as f:
-        f.write(f"""import Sept.TT
-import Sept.TTCheck{k}
-import Mathlib.Tactic.ClearExcept
+        f.write(f"""module
+
+public import Sept.TT
+public import Sept.TTCheck{k}
+public import Mathlib.Tactic.ClearExcept
+
+@[expose] public section
+
 namespace Sept.TT
 open Check
 set_option linter.unusedSimpArgs false

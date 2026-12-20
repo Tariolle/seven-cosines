@@ -1,4 +1,9 @@
-import Sept.Low
+module
+
+public import Sept.Low
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Finset

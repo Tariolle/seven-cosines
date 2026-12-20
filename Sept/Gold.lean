@@ -1,4 +1,9 @@
-import Sept.Witness
+module
+
+public import Sept.Witness
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 

@@ -1,7 +1,12 @@
-import Sept.Gold
-import Sept.Nine
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Sept.Gold
+public import Sept.Nine
+public import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Real

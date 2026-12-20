@@ -80,7 +80,12 @@ def emit(lab, eq, d, b):
 
 def make(path, items):
     with open(path, "w", encoding="utf8") as f:
-        f.write("""import Sept.Checker
+        f.write("""module
+
+public import Sept.Checker
+
+@[expose] public section
+
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 8192
 namespace Sept

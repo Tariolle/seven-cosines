@@ -1,4 +1,9 @@
-import Sept.Trace
+module
+
+public import Sept.Trace
+
+@[expose] public section
+
 set_option maxHeartbeats 2000000
 namespace Sept.Binary
 noncomputable section

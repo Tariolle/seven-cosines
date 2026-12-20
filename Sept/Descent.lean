@@ -1,5 +1,9 @@
-import Sept.Signs
-import Sept.Bounds
+module
+
+public import Sept.Signs
+public import Sept.Bounds
+
+@[expose] public section
 
 namespace Sept
 noncomputable section
@@ -80,7 +84,7 @@ theorem descent (L : Line x y a b) (h : 6 < Fintype.card ι)
     (hx : ∀ i, x i = tr (w i)) (hy : ∀ i, y i = tr (z i)) :
     ∃ m : ℕ, Odd m ∧ (∀ i, w i ^ (4*m) = 1) ∧ (∀ i, z i ^ (4*m) = 1) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     rcases Nat.even_or_odd n with ⟨k,rfl⟩ | ho
     · obtain ⟨e,d,he,hd⟩ := get_signs L h w z _ hn hw hz hx hy
       obtain ⟨f,hf⟩ := powerAuto (K := K) (N := 4*(k+k)) (j := 1+(k+k)) (by omega)

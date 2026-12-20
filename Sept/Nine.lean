@@ -1,5 +1,10 @@
-import Sept.Real
-import Sept.Viete
+module
+
+public import Sept.Real
+public import Sept.Viete
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 

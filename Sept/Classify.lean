@@ -1,4 +1,9 @@
-import Sept.Rebase
+module
+
+public import Sept.Rebase
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Finset Binary

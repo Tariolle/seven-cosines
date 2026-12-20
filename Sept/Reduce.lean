@@ -1,9 +1,13 @@
-import Sept.Signs
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Sept.Signs
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 namespace Sept

@@ -1,5 +1,10 @@
-import Sept.Jets
-import Sept.HH
+module
+
+public import Sept.Jets
+public import Sept.HH
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 set_option linter.unusedSectionVars false

@@ -1,4 +1,9 @@
-import Sept.Reduce
+module
+
+public import Sept.Reduce
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 set_option linter.unusedSectionVars false

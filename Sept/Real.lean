@@ -1,9 +1,13 @@
-import Sept.Signs
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.Data.Set.Card
+module
+
+public import Sept.Signs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 namespace Sept
 noncomputable section

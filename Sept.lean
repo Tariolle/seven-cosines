@@ -1,4 +1,8 @@
-import Sept.Circle
+module
+
+public import Sept.Circle
+
+@[expose] public section
 
 /-!
 Sharp affine bound and equality classification for rational-angle cosines.

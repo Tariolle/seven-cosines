@@ -1,4 +1,9 @@
-import Sept.Nonunit
+module
+
+public import Sept.Nonunit
+
+@[expose] public section
+
 set_option maxHeartbeats 3000000
 namespace Sept
 noncomputable section

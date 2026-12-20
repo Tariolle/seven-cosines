@@ -1,5 +1,10 @@
-import Sept.Prepare
-import Sept.Groups
+module
+
+public import Sept.Prepare
+public import Sept.Groups
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 open Finset

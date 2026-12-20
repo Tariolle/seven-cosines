@@ -1,5 +1,10 @@
-import Sept.NonTT
-import Sept.Classify
+module
+
+public import Sept.NonTT
+public import Sept.Classify
+
+@[expose] public section
+
 namespace Sept
 noncomputable section
 set_option linter.unusedSectionVars false
