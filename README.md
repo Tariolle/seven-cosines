@@ -1,6 +1,7 @@
 # Seven cosines on a line
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25456712.svg)](https://doi.org/10.5281/zenodo.25456712)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000158.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000158)
 
 Let $C = \{\cos(2\pi r) \mid r \in \mathbb{Q}\}$. How many points of $C \times C$ can lie on a line $y=a+bx$ with $a,b\in\mathbb R$ and $ab\ne 0$?
 
@@ -43,6 +44,8 @@ lake env lean Sept.lean
 ```
 
 The project pins [Lean 4.34.1](lean-toolchain) and [Mathlib](lake-manifest.json). The last command prints the axioms of the main results. Expect only `propext`, `Classical.choice` and `Quot.sound`. To use the theorems in Lean, `import Sept`.
+
+The [Palomar Registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000158) independently checked the four main theorems with the Lean kernel, `nanoda` and `con-ron`. It used the [self-contained Lean 4.36.0 package at `7ba9154`](https://github.com/Tariolle/seven-cosines/tree/7ba9154a5673430405e4ef2f1f81f580a3449c5e), a port of the proof on `main`.
 
 Lean checks the certificates directly. The [optional Python scripts](scripts/README.md) reproduce them and check the examples.
 
